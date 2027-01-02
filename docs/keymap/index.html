@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capas Lily58</title>
+<style>
+  body { margin: 0; background: #0c1524; color: #f3f7fc; font: 16px Segoe UI, Arial, sans-serif; }
+  main { max-width: 1200px; margin: auto; padding: 24px; }
+  h1 { margin: 0 0 8px; }
+  p { color: #aebfd2; }
+  nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 10px; }
+  button { background: #25334a; border: 1px solid #516782; border-radius: 8px; color: #fff; padding: 10px 16px; cursor: pointer; font: inherit; }
+  button[aria-pressed="true"] { background: #885826; border-color: #d59b5c; }
+  img { width: 100%; height: auto; border: 1px solid #38475e; border-radius: 12px; }
+  a { color: #9cc9ff; }
+</style>
+<main>
+  <h1>Capas de la Lily58</h1>
+  <p>Selecciona una capa o usa las teclas 1–5. Las teclas grises heredan otra capa. Haz clic en el dibujo para abrir el SVG.</p>
+  <nav aria-label="Capas"><button type="button" data-file="base.svg" data-title="BASE">1. BASE</button>
+<button type="button" data-file="nav.svg" data-title="NAV">2. NAV</button>
+<button type="button" data-file="sym.svg" data-title="SYM">3. SYM</button>
+<button type="button" data-file="adj.svg" data-title="ADJ">4. ADJ</button>
+<button type="button" data-file="mouse.svg" data-title="MOUSE">5. MOUSE</button></nav>
+  <a id="open-svg" href="base.svg"><img id="diagram" src="base.svg" alt="Capa BASE de la Lily58"></a>
+  <p><a href="overview.svg">Ver las cinco capas juntas</a></p>
+</main>
+<script>
+  const buttons = [...document.querySelectorAll('button[data-file]')];
+  const diagram = document.querySelector('#diagram');
+  const openSvg = document.querySelector('#open-svg');
+  function select(button) {
+    buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    diagram.src = button.dataset.file;
+    diagram.alt = `Capa ${button.dataset.title} de la Lily58`;
+    openSvg.href = button.dataset.file;
+  }
+  buttons.forEach(button => button.addEventListener('click', () => select(button)));
+  document.addEventListener('keydown', event => {
+    if (/^[1-5]$/.test(event.key)) select(buttons[Number(event.key) - 1]);
+  });
+  select(buttons[0]);
+</script>
+</html>
