@@ -51,9 +51,9 @@ PALETTE = {
 
 LAYER_HINTS = {
     "BASE": "QWERTY · Espacio en ambas manos",
-    "NAV": "Mantén Tab/NAV · Espacio derecho: Enter · F1–F12 en la fila superior",
-    "SYM": "Toque: Esc · mantener: SYM, con el segundo pulgar derecho",
-    "ADJ": "SYM + Espacio izquierdo",
+    "NAV": "Espacio izquierdo: Enter · Espacio derecho: ADJ · F11/F12 bajo Backspace",
+    "SYM": "Toque: Esc · mantener: SYM; N = Num 1",
+    "ADJ": "NAV + Espacio derecho, o SYM + Espacio izquierdo",
     "MOUSE": "Mantén B para mover el ratón y hacer clic",
 }
 
@@ -209,7 +209,6 @@ def describe(binding: str) -> tuple[str, str, str]:
     return {
         "&sys_reset": ("Reset", "", "system"),
         "&bootloader": ("Flashear", "", "system"),
-        "&gif": ("GIF", "", "shortcut"),
         "&none": ("—", "", "none"),
     }.get(binding, (binding, "", "normal"))
 

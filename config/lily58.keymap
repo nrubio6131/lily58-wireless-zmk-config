@@ -28,19 +28,6 @@
         };
     };
 
-    macros {
-        gif: gif {
-            label = "giphy";
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings =
-                <&macro_press>, <&kp LSHFT>,
-                <&macro_tap>, <&kp N2>,
-                <&macro_release>, <&kp LSHFT>,
-                <&macro_tap>, <&kp G &kp I &kp F>;
-        };
-    };
-
     keymap {
         compatible = "zmk,keymap";
 
@@ -49,54 +36,58 @@
             // Number row and the Lily58's extra keys remain available.
             // Left thumb 2: dedicated Windows. Left thumb 3: tap Tab / hold NAV.
             // Right thumb 2: tap Esc / hold SYM. Right thumb 3: tap Caps Lock / hold Shift.
+            // The two inner keys are Enter (left) and Backspace (right).
             // Tap N for n; hold N for Enye with US International on Windows.
             bindings = <
 &kp ESC     &kp N1    &kp N2    &kp N3    &kp N4    &kp N5               &kp N6    &kp N7    &kp N8     &kp N9     &kp N0     &kp BSPC
 &kp TAB     &kp Q     &kp W     &kp E     &kp R     &kp T                &kp Y     &kp U     &kp I      &kp O      &kp P      &kp MINUS
 &kp LSHFT   &kp A     &kp S     &kp D     &kp F     &kp G                &kp H     &kp J     &kp K      &kp L      &kp SEMI   &kp SQT
-&kp LCTRL   &kp Z     &kp X     &kp C     &kp V     &lt MOUSE B  &kp LBKT  &kp RBKT &n_enye RA(N) N &kp M &kp COMMA &kp DOT &kp FSLH &kp RET
+&kp LCTRL   &kp Z     &kp X     &kp C     &kp V     &lt MOUSE B  &kp RET   &kp BSPC &n_enye RA(N) N &kp M &kp COMMA &kp DOT &kp FSLH &kp RET
                        &kp LALT  &kp LGUI  &lt NAV TAB  &kp SPACE  &kp SPACE  &lt SYM ESC  &mt RSHFT CAPS  &kp DEL
             >;
         };
 
         nav_layer {
             display-name = "NAV";
-            // F1-F10 sit above 1-0; F11/F12 are on the two outer keys.
+            // F1-F10 sit above 1-0; F11/F12 are stacked below the top-right Backspace.
             // Letter positions match the Totem's editing, window, and navigation shortcuts.
             // NAV+C captures the screen; NAV+V shows the desktop with Windows+D.
-            // NAV + right Space sends Enter; ADJ is reached with SYM + left Space.
+            // NAV + left Space sends Enter, as in the previous Lily58 layout.
+            // NAV + right Space opens ADJ; SYM + left Space is another ADJ path.
             bindings = <
-&kp F11  &kp F1           &kp F2      &kp F3           &kp F4      &kp F5       &kp F6    &kp F7      &kp F8       &kp F9      &kp F10     &kp F12
-&trans   &kp LC(Z)        &kp LC(X)   &kp LC(C)        &kp LC(V)   &kp LC(Y)    &kp HOME &trans      &kp UP       &kp END     &kp DEL     &trans
-&trans   &kp LS(LA(TAB))  &kp LA(TAB) &kp LS(LC(TAB))  &kp LC(TAB) &kp LA(F4)   &trans   &kp LEFT    &kp DOWN     &kp RIGHT   &trans       &trans
-&trans   &kp LALT         &kp TAB     &kp LG(LS(S))    &kp LG(D)   &trans       &trans   &trans      &kp C_MUTE   &kp C_VOL_DN &kp C_VOL_UP &kp C_PREV &kp C_NEXT &trans
-                      &trans     &trans    &trans      &trans     &kp RET   &kp C_PP   &trans      &trans
+&trans   &kp F1           &kp F2      &kp F3           &kp F4      &kp F5       &kp F6    &kp F7      &kp F8       &kp F9      &kp F10     &trans
+&trans   &kp LC(Z)        &kp LC(X)   &kp LC(C)        &kp LC(V)   &kp LC(Y)    &kp HOME &trans      &kp UP       &kp END     &kp DEL     &kp F11
+&kp LSHFT &kp LS(LA(TAB))  &kp LA(TAB) &kp LS(LC(TAB))  &kp LC(TAB) &kp LA(F4)   &trans   &kp LEFT    &kp DOWN     &kp RIGHT   &trans       &kp F12
+&kp LCTRL &kp LALT         &kp TAB     &kp LG(LS(S))    &kp LG(D)   &trans       &kp RET  &kp BSPC    &kp C_MUTE   &kp C_VOL_DN &kp C_VOL_UP &kp C_PREV &kp C_NEXT &trans
+                      &kp LALT   &kp LGUI  &trans      &kp RET    &mo ADJ   &kp C_PP   &mt RSHFT CAPS &trans
             >;
         };
 
         sym_layer {
             display-name = "SYM";
-            // The extra number row passes through; the alpha positions match the Totem.
-            // The left outer thumb gives keypad 1; SYM+N gives Enye directly.
+            // The extra number row passes through. The bottom symbols differ from Totem
+            // so Ctrl, Alt, Win, Enter, and Backspace keep their positions.
+            // SYM+N is keypad 1; the Enye remains on the BASE N hold-tap.
             bindings = <
 &trans   &trans     &trans     &trans     &trans     &trans                &trans     &trans      &trans      &trans          &trans     &trans
 &trans   &kp EXCL   &kp AT     &kp HASH   &kp DLLR   &kp PRCNT             &kp KP_N7  &kp KP_N8   &kp KP_N9   &kp KP_PLUS     &kp KP_MINUS &trans
-&trans   &kp CARET  &kp AMPS   &kp ASTRK  &kp LPAR   &kp RPAR              &kp KP_N4  &kp KP_N5   &kp KP_N6   &kp KP_MULTIPLY &kp EQUAL  &trans
-&trans   &kp UNDER  &kp LBKT   &kp RBKT   &kp LBRC   &kp RBRC  &trans      &trans    &kp RA(N)   &kp KP_N2  &kp KP_N3  &kp KP_N0  &kp SEMI   &kp SQT
-                      &kp KP_N1  &gif      &trans      &mo ADJ    &trans     &trans     &trans     &trans
+&kp LSHFT &kp CARET  &kp AMPS   &kp ASTRK  &kp LPAR   &kp RPAR              &kp KP_N4  &kp KP_N5   &kp KP_N6   &kp KP_MULTIPLY &kp EQUAL  &trans
+&kp LCTRL &kp UNDER  &kp LBKT   &kp RBKT   &kp LBRC   &kp RBRC  &kp RET     &kp BSPC  &kp KP_N1  &kp KP_N2  &kp KP_N3  &kp KP_N0  &kp SEMI   &kp SQT
+                      &kp LALT   &kp LGUI  &trans      &mo ADJ    &trans     &trans     &mt RSHFT CAPS &trans
             >;
         };
 
         adjust_layer {
             display-name = "ADJ";
-            // NAV + right Space, or SYM + left Space.
+            // NAV + right Space or SYM + left Space.
             // BT profiles stay on the Lily58 number row; alpha positions match the Totem.
+            // Modifiers and the two inner keys remain available here.
             bindings = <
 &trans   &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4       &trans   &trans   &trans   &trans   &trans   &trans
 &trans   &sys_reset    &bt BT_CLR    &out OUT_TOG  &trans        &out OUT_USB       &kp F7  &kp F8  &kp F9  &kp F12 &out OUT_BLE &trans
-&trans   &bootloader   &bt BT_NXT    &kp PG_UP     &kp PG_DN     &trans             &kp F4  &kp F5  &kp F6  &kp F11 &trans   &trans
-&trans   &trans        &bt BT_PRV    &trans        &trans        &trans      &trans   &trans   &kp F1  &kp F2  &kp F3  &kp F10 &trans   &trans
-                      &kp F1    &trans   &trans   &trans   &trans   &trans   &trans   &trans
+&kp LSHFT &bootloader   &bt BT_NXT    &kp PG_UP     &kp PG_DN     &trans             &kp F4  &kp F5  &kp F6  &kp F11 &trans   &trans
+&kp LCTRL &trans        &bt BT_PRV    &trans        &trans        &trans      &kp RET &kp BSPC &kp F1  &kp F2  &kp F3  &kp F10 &trans   &trans
+                      &kp LALT  &kp LGUI &trans   &trans   &trans   &trans   &mt RSHFT CAPS &trans
             >;
         };
 
@@ -106,9 +97,9 @@
             bindings = <
 &trans &trans &trans          &trans          &trans           &trans            &trans &trans &trans &trans &trans &trans
 &trans &trans &mkp LCLK       &mmv MOVE_UP    &mkp RCLK        &trans            &trans &trans &trans &trans &trans &trans
-&trans &trans &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_RIGHT  &trans            &trans &trans &trans &trans &trans &trans
-&trans &trans &trans          &trans          &trans           &trans  &trans    &trans &trans &trans &trans &trans &trans &trans
-                        &trans &trans &trans &trans &trans &trans &trans &trans
+&kp LSHFT &trans &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_RIGHT  &trans            &trans &trans &trans &trans &trans &trans
+&kp LCTRL &trans &trans          &trans          &trans           &trans  &kp RET &kp BSPC &trans &trans &trans &trans &trans &trans
+                        &kp LALT &kp LGUI &trans &trans &trans &trans &mt RSHFT CAPS &trans
             >;
         };
     };
